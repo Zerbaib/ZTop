@@ -1,0 +1,24 @@
+[package]
+name = "ztop"
+version = "2.0.0"
+edition = "2024"
+description = "A btop-style system monitor in the Zerbaib theme"
+authors = ["Zerbaib <zerbaib@proton.me>"]
+license = "MIT"
+repository = "https://github.com/Zerbaib/ZTop"
+readme = "README.md"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+ratatui = "0.30.2"
+serde = { version = "1.0.230", features = ["derive"] }
+sysinfo = "0.40.5"
+toml = "1.2.3"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
